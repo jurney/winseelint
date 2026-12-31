@@ -1,4 +1,4 @@
-// NoTaskbarLint: keeps every Windows 11 notification area icon out of the "^" overflow.
+// WinSeeLint: keeps every Windows 11 notification area icon out of the "^" overflow.
 //
 // Explorer stores one subkey per icon under kIconsKey. IsPromoted = 1 means "always
 // visible"; 0 or missing means "overflow". We sleep until that key changes, then set
@@ -21,9 +21,9 @@
 static const WCHAR kIconsKey[]  = L"Control Panel\\NotifyIconSettings";
 static const WCHAR kPromoted[]  = L"IsPromoted";
 static const WCHAR kRunKey[]    = L"Software\\Microsoft\\Windows\\CurrentVersion\\Run";
-static const WCHAR kAppName[]   = L"NoTaskbarLint";
+static const WCHAR kAppName[]   = L"WinSeeLint";
 // Exists while an instance is running; signalling it asks that instance to exit.
-static const WCHAR kStopEvent[] = L"Local\\NoTaskbarLint.Stop";
+static const WCHAR kStopEvent[] = L"Local\\WinSeeLint.Stop";
 
 // Lets Explorer finish writing a new entry, and caps us at two sweeps a second.
 #define SETTLE_MS 500
@@ -197,9 +197,9 @@ static void ShowAbout(void)
         config.hInstance = GetModuleHandleW(NULL);
         config.dwFlags = TDF_ENABLE_HYPERLINKS | TDF_ALLOW_DIALOG_CANCELLATION;
         config.dwCommonButtons = TDCBF_CLOSE_BUTTON;
-        config.pszWindowTitle = L"About NoTaskbarLint";
+        config.pszWindowTitle = L"About WinSeeLint";
         config.pszMainIcon = MAKEINTRESOURCEW(IDI_APP);
-        config.pszMainInstruction = L"NoTaskbarLint " TEXT(APP_VERSION);
+        config.pszMainInstruction = L"WinSeeLint " TEXT(APP_VERSION);
         config.pszContent = L"Keeps every taskbar icon visible.\n\n"
                             L"<a href=\"" TEXT(APP_URL) L"\">" TEXT(APP_URL) L"</a>";
         config.pfCallback = AboutCallback;
@@ -333,7 +333,7 @@ static UINT Install(void)
 
     if (RegSetKeyValueW(HKEY_CURRENT_USER, kRunKey, kAppName, REG_SZ, g_quoted,
                         (len + 3) * sizeof(WCHAR)) != ERROR_SUCCESS) {
-        Print("Could not register NoTaskbarLint to start at sign-in.\r\n");
+        Print("Could not register WinSeeLint to start at sign-in.\r\n");
         return 1;
     }
 
@@ -346,7 +346,7 @@ static UINT Install(void)
     }
     CloseHandle(pi.hThread);
     CloseHandle(pi.hProcess);
-    Print("NoTaskbarLint is running and will start at sign-in.\r\n");
+    Print("WinSeeLint is running and will start at sign-in.\r\n");
     return 0;
 }
 
@@ -356,10 +356,10 @@ static UINT Uninstall(void)
     BOOL stopped = StopRunning();
 
     if ((status != ERROR_SUCCESS && status != ERROR_FILE_NOT_FOUND) || !stopped) {
-        Print("Could not fully remove NoTaskbarLint.\r\n");
+        Print("Could not fully remove WinSeeLint.\r\n");
         return 1;
     }
-    Print("NoTaskbarLint is stopped and will no longer start at sign-in.\r\n");
+    Print("WinSeeLint is stopped and will no longer start at sign-in.\r\n");
     return 0;
 }
 
@@ -393,7 +393,7 @@ void Start(void)
     else if (!lstrcmpiW(args, L"--uninstall"))
         code = Uninstall();
     else {
-        Print("Usage: notaskbarlint [--install | --uninstall]\r\n");
+        Print("Usage: winseelint [--install | --uninstall]\r\n");
         code = 2;
     }
     ExitProcess(code);

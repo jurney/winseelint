@@ -1,5 +1,5 @@
 @echo off
-rem Builds build\notaskbarlint.exe. Needs Visual Studio or Build Tools with the C++ workload.
+rem Builds build\winseelint.exe. Needs Visual Studio or Build Tools with the C++ workload.
 setlocal
 cd /d "%~dp0"
 
@@ -13,7 +13,7 @@ if not defined VS (
 call "%VS%\VC\Auxiliary\Build\vcvars64.bat" >nul || exit /b 1
 
 if not exist build mkdir build
-rc /nologo /fo build\notaskbarlint.res notaskbarlint.rc || exit /b 1
-cl /nologo /W4 /WX /O1 /GS- /Fobuild\ /Febuild\notaskbarlint.exe notaskbarlint.c build\notaskbarlint.res ^
+rc /nologo /fo build\winseelint.res winseelint.rc || exit /b 1
+cl /nologo /W4 /WX /O1 /GS- /Fobuild\ /Febuild\winseelint.exe winseelint.c build\winseelint.res ^
    /link /NODEFAULTLIB /ENTRY:Start /SUBSYSTEM:WINDOWS /MANIFEST:NO kernel32.lib advapi32.lib user32.lib imm32.lib || exit /b 1
-echo Built build\notaskbarlint.exe
+echo Built build\winseelint.exe
